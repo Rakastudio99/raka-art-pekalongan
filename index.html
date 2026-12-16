@@ -1,675 +1,1853 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raka Art Pekalongan — Percetakan &amp; Solusi Digital UMKM</title>
-  <meta name="description" content="Studio percetakan kilat, branding kemasan, stempel flash, stiker label, ID card, nama dada grafir akrilik, dan solusi digital UMKM Pekalongan." />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Raka Art Pekalongan — Percetakan & Solusi Digital UMKM</title>
+  <meta name="description" content="Percetakan cepat & partner branding UMKM di Pekalongan. Stempel flash mulai Rp 60.000, Stiker Chromo & Vinyl A3+, Hangtag, ID Card, Nama Dada Akrilik, Google Maps & Katalog Web WA. Gratis antar area Kota Pekalongan." />
+  <meta name="theme-color" content="#1A1A1A" />
+  <link rel="canonical" href="https://rakastudio99.github.io/raka-art-pekalongan/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Raka Art Pekalongan — Percetakan &amp; Solusi Digital UMKM" />
+  <meta property="og:description" content="Stempel flash 1 jam jadi mulai Rp 60.000, stiker label A3+, hangtag, ID card, nama dada akrilik. Gratis antar area Kota Pekalongan. Pesan via WhatsApp." />
+  <meta property="og:url" content="https://rakastudio99.github.io/raka-art-pekalongan/" />
+  <meta property="og:locale" content="id_ID" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D4A338'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='800' fill='%231A1A1A' text-anchor='middle'%3ERA%3C/text%3E%3C/svg%3E" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LocalBusiness","name":"Raka Art Pekalongan","description":"Percetakan cepat dan solusi digital UMKM: stempel flash, stiker label, hangtag, ID card, nama dada akrilik, Google Maps dan katalog web WhatsApp.","telephone":"+6288227638165","url":"https://rakastudio99.github.io/raka-art-pekalongan/","address":{"@type":"PostalAddress","streetAddress":"Jl. Kramatsari II Gg. 8 No. 9, Kel. Pasirkratonkramat","addressLocality":"Kota Pekalongan","addressRegion":"Jawa Tengah","postalCode":"51113","addressCountry":"ID"},"areaServed":"Kota Pekalongan","priceRange":"Rp550 - Rp850.000"}
+  </script>
+  <script>
+    /* Dipindah ke <head>: sebelumnya fungsi ini ditulis di akhir halaman, sehingga gambar yang gagal dimuat
+       memanggil fungsi yang belum ada (error "handleImgFallback is not defined") dan tampil sebagai ikon rusak. */
+    function handleImgFallback(imgEl, label) {
+      imgEl.onerror = null;
+      var safe = String(label).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; });
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">' +
+        '<rect width="800" height="600" fill="#1A1A1A"/>' +
+        '<rect x="28" y="28" width="744" height="544" rx="20" fill="none" stroke="#D4A338" stroke-width="3" stroke-dasharray="10 8"/>' +
+        '<rect x="335" y="185" width="130" height="72" rx="14" fill="#D4A338"/>' +
+        '<text x="400" y="232" font-family="sans-serif" font-size="34" font-weight="800" fill="#1A1A1A" text-anchor="middle">RA</text>' +
+        '<text x="400" y="315" font-family="sans-serif" font-size="30" font-weight="800" fill="#FFFFFF" text-anchor="middle">' + safe + '</text>' +
+        '<text x="400" y="358" font-family="sans-serif" font-size="18" font-weight="600" fill="#D4A338" text-anchor="middle">Foto hasil asli menyusul</text></svg>';
+      imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      var card = imgEl.closest ? imgEl.closest('.gal-card') : null;
+      if (card) card.classList.add('nofoto');
+      if (window.cekGaleri) window.cekGaleri();
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            studioBlack: '#1A1A1A',
-            warmGold: '#D4A338',
-            warmGoldHover: '#BE8F29',
-            kraftCream: '#F7F3EB',
-            batikBrown: '#5C4033',
-            warmBorder: '#E5DDD0'
-          },
-          fontFamily: {
-            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
-            sans: ['"Inter"', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
-</head>
-<body class="bg-kraftCream text-studioBlack font-sans antialiased">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ra-black: #1A1A1A;
+      --ra-black-soft: #262626;
+      --ra-gold: #D4A338;
+      --ra-gold-hover: #be8f29;
+      --ra-cream: #F7F3EB;
+      --ra-cream-dark: #EDE6D8;
+      --ra-brown: #5C4033;
+      --ra-white: #FFFFFF;
+      --ra-border: #E5DDD0;
+      --ra-wa: #16A34A;
+      --ra-wa-hover: #15803D;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 4px 14px rgba(26, 26, 26, 0.06);
+      --shadow-md: 0 12px 28px rgba(26, 26, 26, 0.10);
+    }
 
-  <!-- ==================== HEADER / NAVIGASI ==================== -->
-  <header class="sticky top-0 z-40 bg-studioBlack text-kraftCream border-b border-warmGold/30">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="#" class="flex items-center gap-2.5">
-        <span class="w-9 h-9 rounded-xl bg-warmGold text-studioBlack font-heading font-extrabold flex items-center justify-center text-base">RA</span>
-        <div>
-          <div class="font-heading font-extrabold text-sm sm:text-base tracking-tight leading-none">RAKA ART <span class="text-warmGold">PEKALONGAN</span></div>
-          <div class="text-[11px] text-kraftCream/70 mt-0.5">Percetakan &amp; Solusi Digital UMKM</div>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--ra-cream);
+      color: var(--ra-black);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img, svg {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(26, 26, 26, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(212, 163, 56, 0.25);
+      color: var(--ra-cream);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--ra-gold), #b8861e);
+      color: var(--ra-black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ra-white);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ra-gold);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #E6DFD3;
+    }
+
+    .nav-links a:hover {
+      color: var(--ra-gold);
+    }
+
+    @media (min-width: 820px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .btn-wa-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--ra-gold);
+      color: var(--ra-black);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-wa-nav:hover {
+      background-color: var(--ra-gold-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      background: linear-gradient(180deg, #1A1A1A 0%, #24211D 100%);
+      color: var(--ra-cream);
+      padding: 56px 0 64px;
+      border-bottom: 3px solid var(--ra-gold);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(212, 163, 56, 0.14);
+      border: 1px solid rgba(212, 163, 56, 0.4);
+      color: var(--ra-gold);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 800;
+      line-height: 1.18;
+      color: var(--ra-white);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--ra-gold);
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #D8D0C3;
+      max-width: 600px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--ra-gold);
+      color: var(--ra-black);
+      font-weight: 800;
+      font-size: 15px;
+      padding: 14px 22px;
+      border-radius: var(--radius-md);
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--ra-gold-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--ra-white);
+      border: 1.5px solid rgba(212, 163, 56, 0.45);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 22px;
+      border-radius: var(--radius-md);
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(212, 163, 56, 0.16);
+      border-color: var(--ra-gold);
+    }
+
+    .hero-card {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(212, 163, 56, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .hero-card-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ra-gold);
+      margin-bottom: 14px;
+    }
+
+    .hero-highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14px;
+      color: #EFEAE1;
+    }
+
+    .hero-highlights li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .hero-highlights .dot {
+      color: var(--ra-gold);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* ================= SECTION GENERIC ================= */
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-alt {
+      background-color: var(--ra-white);
+      border-top: 1px solid var(--ra-border);
+      border-bottom: 1px solid var(--ra-border);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--ra-black);
+      color: var(--ra-gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(24px, 3.8vw, 34px);
+      font-weight: 800;
+      line-height: 1.22;
+      color: var(--ra-black);
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      font-size: 15.5px;
+      color: var(--ra-brown);
+    }
+
+    /* ================= KATALOG PRODUK ================= */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .prod-card {
+      background-color: var(--ra-white);
+      border: 1.5px solid var(--ra-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .prod-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--ra-gold);
+    }
+
+    .prod-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ra-brown);
+      background-color: var(--ra-cream);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .prod-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--ra-black);
+    }
+
+    .prod-price {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ra-black);
+      margin-bottom: 10px;
+    }
+
+    .prod-price small {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ra-brown);
+    }
+
+    .prod-specs {
+      list-style: none;
+      font-size: 13.5px;
+      color: #4A433B;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--ra-border);
+    }
+
+    .prod-specs li strong {
+      color: var(--ra-black);
+    }
+
+    .btn-card {
+      display: block;
+      text-align: center;
+      background-color: var(--ra-black);
+      color: var(--ra-gold);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-card:hover {
+      background-color: #303030;
+    }
+
+    /* ================= PANDUAN 4 KATEGORI STEMPEL FLASH ================= */
+    .stamp-banner {
+      background-color: var(--ra-black);
+      color: var(--ra-cream);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      margin-top: 44px;
+      border: 1.5px solid var(--ra-gold);
+    }
+
+    .stamp-banner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(212, 163, 56, 0.25);
+      margin-bottom: 24px;
+    }
+
+    .stamp-banner-top h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ra-white);
+      margin-bottom: 6px;
+    }
+
+    .stamp-banner-top p {
+      font-size: 14px;
+      color: #D6CFC2;
+      max-width: 620px;
+    }
+
+    .stamp-illustrations {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background-color: rgba(255, 255, 255, 0.06);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(212, 163, 56, 0.3);
+    }
+
+    .stamp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 16px;
+    }
+
+    .stamp-tier {
+      background-color: #242424;
+      border: 1px solid rgba(212, 163, 56, 0.28);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stamp-tier.popular {
+      border: 2px solid var(--ra-gold);
+      background-color: #2B271F;
+    }
+
+    .stamp-tier-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ra-gold);
+      margin-bottom: 6px;
+    }
+
+    .stamp-tier h4 {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--ra-white);
+      margin-bottom: 6px;
+    }
+
+    .stamp-tier-price {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ra-gold);
+      margin-bottom: 10px;
+    }
+
+    .stamp-tier p {
+      font-size: 13px;
+      color: #D2C9BA;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .btn-tier {
+      display: block;
+      text-align: center;
+      background-color: rgba(212, 163, 56, 0.16);
+      color: var(--ra-gold);
+      border: 1px solid var(--ra-gold);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+    }
+
+    .stamp-tier.popular .btn-tier {
+      background-color: var(--ra-gold);
+      color: var(--ra-black);
+    }
+
+    .btn-tier:hover {
+      background-color: var(--ra-gold);
+      color: var(--ra-black);
+    }
+
+    /* ================= KALKULATOR HARGA ================= */
+    .calc-box {
+      background-color: var(--ra-cream);
+      border: 2px solid var(--ra-black);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .calc-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ra-black);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ra-black);
+      background-color: var(--ra-white);
+      border: 1.5px solid #CFC6B8;
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--ra-black);
+    }
+
+    .calc-result {
+      margin-top: 22px;
+      background-color: var(--ra-black);
+      color: var(--ra-cream);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .calc-result-info span {
+      display: block;
+      font-size: 12.5px;
+      color: #CFC7B8;
+    }
+
+    .calc-result-total {
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 800;
+      color: var(--ra-gold);
+      line-height: 1.2;
+    }
+
+    .calc-result-note {
+      font-size: 12.5px;
+      color: #E2DACD;
+      margin-top: 4px;
+    }
+
+    .btn-wa-calc {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--ra-wa);
+      color: var(--ra-white);
+      font-weight: 800;
+      font-size: 14.5px;
+      padding: 14px 20px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-wa-calc:hover {
+      background-color: var(--ra-wa-hover);
+    }
+
+    /* ================= GALERI BUKTI HASIL CETAK ================= */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      background-color: var(--ra-white);
+      color: var(--ra-black);
+      border: 1.5px solid var(--ra-border);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background-color: var(--ra-black);
+      color: var(--ra-gold);
+      border-color: var(--ra-black);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .gal-card {
+      background-color: var(--ra-white);
+      border: 1.5px solid var(--ra-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease;
+    }
+
+    .gal-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--ra-gold);
+    }
+
+    .gal-card.hidden {
+      display: none;
+    }
+
+    .gal-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: #24211D;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .gal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .gal-card:hover .gal-media img {
+      transform: scale(1.04);
+    }
+
+    .gal-zoom-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background-color: rgba(26, 26, 26, 0.85);
+      color: var(--ra-gold);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 163, 56, 0.4);
+    }
+
+    .gal-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .gal-body h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ra-black);
+      margin-bottom: 4px;
+    }
+
+    .gal-body p {
+      font-size: 13px;
+      color: var(--ra-brown);
+    }
+
+    .gal-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-gal-view {
+      flex: 1;
+      text-align: center;
+      background-color: var(--ra-cream);
+      color: var(--ra-black);
+      border: 1px solid var(--ra-border);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .btn-gal-wa {
+      flex: 1.3;
+      text-align: center;
+      background-color: var(--ra-black);
+      color: var(--ra-gold);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ================= PAKET BRANDING & DIGITAL UMKM ================= */
+    .umkm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .pkg-card {
+      background-color: var(--ra-white);
+      border: 1.5px solid var(--ra-border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pkg-card.featured {
+      background-color: var(--ra-black);
+      color: var(--ra-cream);
+      border: 2px solid var(--ra-gold);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pkg-ribbon {
+      position: absolute;
+      top: -13px;
+      right: 20px;
+      background-color: var(--ra-gold);
+      color: var(--ra-black);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .pkg-code {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ra-gold);
+      margin-bottom: 6px;
+    }
+
+    .pkg-name {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .pkg-target {
+      font-size: 13.5px;
+      color: var(--ra-brown);
+      margin-bottom: 16px;
+    }
+
+    .pkg-card.featured .pkg-target {
+      color: #D4CCC0;
+    }
+
+    .pkg-price-box {
+      padding: 14px 0;
+      border-top: 1px solid var(--ra-border);
+      border-bottom: 1px solid var(--ra-border);
+      margin-bottom: 18px;
+    }
+
+    .pkg-card.featured .pkg-price-box {
+      border-color: rgba(212, 163, 56, 0.28);
+    }
+
+    .pkg-price-box small {
+      display: block;
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    .pkg-price {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ra-black);
+    }
+
+    .pkg-card.featured .pkg-price {
+      color: var(--ra-gold);
+    }
+
+    .pkg-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .pkg-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .pkg-check {
+      color: var(--ra-gold);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .btn-pkg {
+      display: block;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--ra-black);
+      color: var(--ra-gold);
+      transition: all 0.2s ease;
+    }
+
+    .pkg-card.featured .btn-pkg {
+      background-color: var(--ra-gold);
+      color: var(--ra-black);
+    }
+
+    .btn-pkg:hover {
+      opacity: 0.92;
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      background-color: var(--ra-black);
+      color: #D8D0C3;
+      padding: 48px 0 92px;
+      border-top: 3px solid var(--ra-gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    .footer h4 {
+      color: var(--ra-gold);
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .footer p, .footer li {
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .footer ul {
+      list-style: none;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12.5px;
+      text-align: center;
+      color: #A89F91;
+    }
+
+    /* ================= FLOATING WA & LIGHTBOX ================= */
+    .wa-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--ra-wa);
+      color: var(--ra-white);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(22, 163, 74, 0.38);
+      transition: transform 0.2s ease;
+    }
+
+    .wa-float:hover {
+      transform: translateY(-2px);
+      background-color: var(--ra-wa-hover);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(18, 18, 18, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-card {
+      background-color: var(--ra-white);
+      border-radius: var(--radius-lg);
+      max-width: 680px;
+      width: 100%;
+      overflow: hidden;
+      border: 2px solid var(--ra-gold);
+    }
+
+    .lightbox-img-wrap {
+      background-color: #1A1A1A;
+      max-height: 65vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .lightbox-img-wrap img {
+      max-height: 65vh;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .lightbox-footer {
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lightbox-footer h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ra-black);
+    }
+
+    .lightbox-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-lb-close {
+      background-color: var(--ra-cream);
+      color: var(--ra-black);
+      border: 1px solid var(--ra-border);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .btn-lb-order {
+      background-color: var(--ra-wa);
+      color: var(--ra-white);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ================= PEMBARUAN v2 ================= */
+    :focus-visible { outline: 3px solid var(--ra-gold); outline-offset: 2px; }
+    .prod-tag, .gal-zoom-badge, .stamp-tier-badge, .pkg-code, .pkg-ribbon, .badge, .calc-result-info span, .calc-result-note, .footer-bottom, .brand-text span { font-size: 13px; }
+    .nav-chips { display: flex; gap: 8px; overflow-x: auto; padding: 0 20px 10px; scrollbar-width: none; }
+    .nav-chips::-webkit-scrollbar { display: none; }
+    .nav-chips a { flex: none; font-size: 13.5px; font-weight: 700; color: #E6DFD3; border: 1px solid rgba(212,163,56,.35); border-radius: 999px; padding: 8px 14px; }
+    @media (min-width: 820px) { .nav-chips { display: none; } }
+    html { scroll-padding-top: 120px; }
+    .calc-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-add { background: var(--ra-white); color: var(--ra-black); border: 1.5px solid var(--ra-black); font-weight: 800; font-size: 14.5px; padding: 13px 18px; border-radius: var(--radius-sm); cursor: pointer; }
+    a.btn-wa-calc { text-decoration: none; }
+    .calc-min { font-size: 13px; font-weight: 700; color: #9A3412; min-height: 40px; }
+    .cart { margin-top: 18px; background: var(--ra-white); border: 1.5px dashed #CFC6B8; border-radius: var(--radius-md); padding: 14px 16px; }
+    .cart h4 { font-size: 15px; font-weight: 800; margin-bottom: 8px; }
+    .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--ra-border); font-size: 14px; }
+    .cart-row:first-of-type { border-top: 0; }
+    .cart-row button { background: none; border: 1px solid var(--ra-border); border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 13px; cursor: pointer; color: #9A3412; }
+    .cart-empty { font-size: 14px; color: var(--ra-brown); }
+    .gal-card.nofoto .gal-zoom-badge { display: none; }
+    .galeri-note { max-width: 680px; margin: -16px auto 24px; background: var(--ra-white); border: 1.5px dashed var(--ra-gold); border-radius: var(--radius-md); padding: 14px 18px; font-size: 14px; text-align: center; }
+    .galeri-note a { color: var(--ra-brown); font-weight: 800; text-decoration: underline; }
+    .gal-media:focus-visible { outline-offset: -3px; }
+    @media (max-width: 600px) { .wa-float { padding: 14px; } .wa-float span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .wa-float::before { content: "WA"; font-weight: 800; } }
+    .prod-img { position: relative; margin: -22px -22px 16px; border-radius: var(--radius-lg) var(--radius-lg) 0 0; overflow: hidden; background: #fff; aspect-ratio: 4 / 3; }
+    .prod-img img { width: 100%; height: 100%; object-fit: cover; }
+    .ilustrasi { position: absolute; left: 10px; bottom: 10px; background: rgba(26,26,26,.78); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .tier-img { position: relative; margin: -18px -18px 14px; border-radius: var(--radius-md) var(--radius-md) 0 0; overflow: hidden; aspect-ratio: 16 / 10; background: #fff; }
+    .tier-img img { width: 100%; height: 100%; object-fit: cover; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-emblem">RA</div>
+        <div class="brand-text">
+          <strong>Raka Art Pekalongan</strong>
+          <span>Percetakan &amp; Solusi Digital UMKM</span>
         </div>
       </a>
-
-      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-kraftCream/85">
-        <a href="#katalog" class="hover:text-warmGold transition-colors">Katalog &amp; Harga</a>
-        <a href="#kalkulator" class="hover:text-warmGold transition-colors">Kalkulator Cetak</a>
-        <a href="#paket-umkm" class="hover:text-warmGold transition-colors">Paket UMKM</a>
-        <a href="#lokasi" class="hover:text-warmGold transition-colors">Workshop</a>
+      <nav class="nav-links">
+        <a href="#katalog">Katalog &amp; Harga</a>
+        <a href="#panduan-stempel">Ukuran Stempel</a>
+        <a href="#kalkulator">Kalkulator Cetak</a>
+        <a href="#galeri">Galeri Hasil</a>
+        <a href="#paket-umkm">Paket UMKM</a>
       </nav>
-
-      <div class="flex items-center gap-2">
-        <button
-          type="button"
-          id="copyHtmlBtn"
-          class="bg-white/10 hover:bg-white/20 text-kraftCream border border-warmGold/40 font-heading font-bold text-xs px-3 py-2 rounded-xl transition-all cursor-pointer"
-        >
-          Salin Kode
-        </button>
-        <a
-          href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%20Pekalongan%2C%20saya%20ingin%20tanya%20order%20cetak%20dan%20branding%20UMKM."
-          target="_blank"
-          rel="noopener"
-          class="bg-warmGold hover:bg-warmGoldHover text-studioBlack font-heading font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition-all"
-        >
-          Chat WA
-        </a>
-      </div>
+      <a class="btn-wa-nav" href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%20Pekalongan%2C%20saya%20mau%20tanya%20order%20cetak%20%2F%20branding." target="_blank" rel="noopener">
+        Chat WA Admin
+      </a>
     </div>
+    <nav class="nav-chips" aria-label="Menu cepat">
+      <a href="#katalog">Katalog &amp; Harga</a>
+      <a href="#panduan-stempel">Ukuran Stempel</a>
+      <a href="#kalkulator">Kalkulator</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#paket-umkm">Paket UMKM</a>
+    </nav>
   </header>
 
-  <!-- ==================== HERO SECTION ==================== -->
-  <section class="bg-studioBlack text-kraftCream py-12 sm:py-16 px-4 sm:px-6 border-b-4 border-warmGold">
-    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-7">
-        <span class="inline-block text-xs font-bold uppercase tracking-wider bg-warmGold/15 text-warmGold border border-warmGold/30 px-3 py-1 rounded-full mb-4">
-          Gratis Antar Area Kota Pekalongan
-        </span>
-        <h1 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight mb-4">
-          Cetak Kilat, Kemasan Rapi &amp; <span class="text-warmGold">UMKM Naik Kelas</span> Terima Beres.
-        </h1>
-        <p class="text-sm sm:text-base text-kraftCream/80 leading-relaxed mb-6 max-w-2xl">
-          Melayani stempel flash 1 jam jadi, stiker label kemasan, hangtag, ID card, nama dada grafir akrilik, spanduk MMT, hingga pembuatan Google Maps dan Katalog Web WhatsApp tanpa biaya bulanan.
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-pill">Gratis Antar Area Kota Pekalongan</div>
+        <h1>Cetak Kilat &amp; Partner <span>Branding UMKM</span> Pekalongan</h1>
+        <p>
+          Melayani pembuatan Stempel Flash 1 jam jadi, Stiker Label Chromo &amp; Vinyl A3+, Hangtag Batik, ID Card, Nama Dada Grafir Akrilik, hingga Paket Google Maps &amp; Katalog Web WhatsApp terima beres.
         </p>
-        <div class="flex flex-wrap gap-3">
-          <a href="#kalkulator" class="bg-warmGold hover:bg-warmGoldHover text-studioBlack font-heading font-extrabold text-sm px-5 py-3 rounded-xl transition-all">
-            Hitung Estimasi Harga
-          </a>
-          <a href="#paket-umkm" class="bg-white/10 hover:bg-white/15 text-kraftCream border border-white/20 font-heading font-bold text-sm px-5 py-3 rounded-xl transition-all">
-            Lihat 3 Paket UMKM
-          </a>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#kalkulator">Hitung Estimasi Harga</a>
+          <a class="btn-secondary" href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%20Pekalongan%2C%20saya%20ingin%20konsultasi%20pesanan." target="_blank" rel="noopener">Konsultasi Gratis via WA</a>
         </div>
       </div>
-
-      <div class="lg:col-span-5 bg-white/5 border border-warmGold/30 rounded-2xl p-5 sm:p-6">
-        <div class="text-xs font-bold uppercase tracking-wider text-warmGold mb-3">Ringkasan Tarif Mulai Dari</div>
-        <ul class="space-y-2.5 text-sm">
-          <li class="flex justify-between border-b border-white/10 pb-2">
-            <span>Stempel Flash Otomatis</span>
-            <strong class="text-warmGold">Mulai Rp 60.000</strong>
-          </li>
-          <li class="flex justify-between border-b border-white/10 pb-2">
-            <span>Stiker Chromo A3+</span>
-            <strong class="text-warmGold">Rp 10.000 – Rp 16.000</strong>
-          </li>
-          <li class="flex justify-between border-b border-white/10 pb-2">
-            <span>Stiker Vinyl A3+ (Tahan Air)</span>
-            <strong class="text-warmGold">Rp 16.000 – Rp 22.000</strong>
-          </li>
-          <li class="flex justify-between border-b border-white/10 pb-2">
-            <span>Hangtag Art Karton 310 gsm</span>
-            <strong class="text-warmGold">Rp 550 / pcs</strong>
-          </li>
-          <li class="flex justify-between border-b border-white/10 pb-2">
-            <span>ID Card PVC</span>
-            <strong class="text-warmGold">Rp 16.000 / pcs</strong>
-          </li>
-          <li class="flex justify-between">
-            <span>Nama Dada Grafir Akrilik</span>
-            <strong class="text-warmGold">Rp 25.000 – Rp 35.000</strong>
-          </li>
+      <aside class="hero-card">
+        <div class="hero-card-title">Layanan Unggulan Raka Art</div>
+        <ul class="hero-highlights">
+          <li><span class="dot">✓</span><span><strong>Stempel Flash Otomatis:</strong> Mulai Rp 60.000 (Standar Kantor Rp 85.000), proses kilat 1 jam jadi.</span></li>
+          <li><span class="dot">✓</span><span><strong>Stiker Label Kemasan A3+:</strong> Chromo mulai Rp 10.000 &amp; Vinyl tahan air mulai Rp 16.000.</span></li>
+          <li><span class="dot">✓</span><span><strong>Atribut Kantor &amp; Instansi:</strong> Nama Dada Akrilik Rp 25.000–35.000 &amp; ID Card PVC Rp 16.000.</span></li>
+          <li><span class="dot">✓</span><span><strong>Paket UMKM:</strong> Logo + stiker + stempel mulai Rp 229.000. Google Maps &amp; Katalog Web WA di paket Rp 439.000.</span></li>
         </ul>
-      </div>
+      </aside>
     </div>
   </section>
 
-  <!-- ==================== KATALOG PRODUK & 4 KATEGORI STEMPEL ==================== -->
-  <section id="katalog" class="py-12 sm:py-16 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="inline-block text-xs font-bold uppercase tracking-wider bg-studioBlack text-warmGold px-3.5 py-1 rounded-full mb-2">
-          Katalog Layanan Utama
-        </span>
-        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-studioBlack">
-          Daftar Produk Cetak &amp; Atribut Usaha
-        </h2>
-        <p class="text-sm text-batikBrown mt-2">
-          Klik tombol pada kartu produk untuk langsung menghitung biaya atau memesan via WhatsApp.
-        </p>
+  <!-- KATALOG PRODUK & PANDUAN STEMPEL -->
+  <section id="katalog" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Daftar Harga Transparan</span>
+        <h2 class="section-title">Katalog Produk Percetakan</h2>
+        <p class="section-desc">Harga jelas tanpa biaya tersembunyi. Bisa pesan satuan maupun partai UMKM dengan pengantaran gratis wilayah Kota Pekalongan.</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Kartu 1 -->
-        <div class="bg-white border border-warmBorder rounded-2xl p-6 flex flex-col justify-between">
+      <div class="catalog-grid">
+        <!-- Stempel Flash -->
+        <article class="prod-card">
           <div>
-            <span class="text-xs font-bold text-batikBrown uppercase">1 Jam Jadi • Tanpa Bantalan</span>
-            <h3 class="font-heading font-extrabold text-xl mt-1 mb-2">Stempel Flash Otomatis</h3>
-            <div class="font-heading font-extrabold text-lg text-warmGold mb-3">Mulai Rp 60.000</div>
-            <p class="text-xs sm:text-sm text-batikBrown leading-relaxed mb-4">
-              Tersedia 4 kategori ukuran praktis: Mini/Gantungan Kunci (mulai Rp 60.000), Standar Kantor (Rp 70.000–Rp 90.000), Besar/Lunas (Rp 95.000–Rp 130.000), &amp; Jumbo Seri IT (Rp 145.000–Rp 245.000).
-            </p>
-          </div>
-          <a href="#panduan-stempel" class="block text-center bg-studioBlack hover:bg-studioBlack/90 text-warmGold font-heading font-bold text-xs sm:text-sm py-3 rounded-xl transition-all">
-            Lihat 4 Kategori Ukuran Stempel
-          </a>
-        </div>
-
-        <!-- Kartu 2 -->
-        <div class="bg-white border border-warmBorder rounded-2xl p-6 flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-bold text-batikBrown uppercase">Label Kemasan A3+</span>
-            <h3 class="font-heading font-extrabold text-xl mt-1 mb-2">Stiker Chromo A3+</h3>
-            <div class="font-heading font-extrabold text-lg text-warmGold mb-3">Rp 10.000 – Rp 16.000 / lbr</div>
-            <ul class="text-xs sm:text-sm text-batikBrown space-y-1 mb-4">
-              <li>• Cetak Saja: <strong>Rp 10.000 / lbr A3+</strong></li>
-              <li>• Cutting Saja: <strong>Rp 6.000 / lbr A3+</strong></li>
-              <li>• Cetak + Cutting (Tinggal Tempel): <strong>Rp 16.000 / lbr A3+</strong></li>
+            <div class="prod-img"><img src="ilustrasi-stempel-flash.jpg" alt="Ilustrasi badan stempel flash berbagai ukuran" loading="lazy" onerror="this.parentNode.remove()" /><span class="ilustrasi">Ilustrasi</span></div>
+            <span class="prod-tag">Proses Kilat 1 Jam Jadi</span>
+            <h3>Stempel Flash Otomatis</h3>
+            <div class="prod-price">Mulai Rp 60.000 <small>/ pcs</small></div>
+            <ul class="prod-specs">
+              <li>• Mini / Ganci: <strong>Rp 60.000</strong></li>
+              <li>• Standar Kantor / Toko: <strong>Rp 85.000</strong></li>
+              <li>• Ukuran Besar / Lunas: <strong>Rp 95.000 – Rp 130.000</strong></li>
+              <li>• Jumbo / Seri IT: <strong>Rp 145.000 – Rp 245.000</strong></li>
             </ul>
           </div>
-          <button type="button" data-select-product="stiker_chromo" class="quick-calc-btn w-full bg-studioBlack hover:bg-studioBlack/90 text-warmGold font-heading font-bold text-xs sm:text-sm py-3 rounded-xl transition-all cursor-pointer">
-            Hitung Stiker Chromo
-          </button>
-        </div>
+          <a class="btn-card" href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%2C%20saya%20mau%20pesan%20Stempel%20Flash%20(Standar%20Kantor%2085k%20%2F%20ukuran%20lain)." target="_blank" rel="noopener">Pesan Stempel via WA</a>
+        </article>
 
-        <!-- Kartu 3 -->
-        <div class="bg-white border border-warmBorder rounded-2xl p-6 flex flex-col justify-between">
+        <!-- Stiker Chromo A3+ -->
+        <article class="prod-card">
           <div>
-            <span class="text-xs font-bold text-batikBrown uppercase">Tahan Air &amp; Minyak • A3+</span>
-            <h3 class="font-heading font-extrabold text-xl mt-1 mb-2">Stiker Vinyl A3+</h3>
-            <div class="font-heading font-extrabold text-lg text-warmGold mb-3">Rp 16.000 – Rp 22.000 / lbr</div>
-            <ul class="text-xs sm:text-sm text-batikBrown space-y-1 mb-4">
-              <li>• Cetak Saja: <strong>Rp 16.000 / lbr A3+</strong></li>
-              <li>• Cutting Saja: <strong>Rp 6.000 / lbr A3+</strong></li>
-              <li>• Cetak + Cutting (Tinggal Tempel): <strong>Rp 22.000 / lbr A3+</strong></li>
+            <span class="prod-tag">Label Kemasan Kering</span>
+            <h3>Stiker Chromo (A3+)</h3>
+            <div class="prod-price">Rp 10.000 – Rp 16.000 <small>/ lbr A3+</small></div>
+            <ul class="prod-specs">
+              <li>• Cetak Saja: <strong>Rp 10.000 / lembar</strong></li>
+              <li>• Cutting Kiss-Cut Saja: <strong>Rp 6.000 / lembar</strong></li>
+              <li>• Cetak + Cutting Rapi: <strong>Rp 16.000 / lembar</strong></li>
+              <li>• Cocok untuk box makanan, kue &amp; toples kering.</li>
             </ul>
           </div>
-          <button type="button" data-select-product="stiker_vinyl" class="quick-calc-btn w-full bg-studioBlack hover:bg-studioBlack/90 text-warmGold font-heading font-bold text-xs sm:text-sm py-3 rounded-xl transition-all cursor-pointer">
-            Hitung Stiker Vinyl
-          </button>
-        </div>
+          <a class="btn-card" href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%2C%20saya%20mau%20cetak%20Stiker%20Chromo%20A3%2B." target="_blank" rel="noopener">Pesan Stiker Chromo</a>
+        </article>
 
-        <!-- Kartu 4 -->
-        <div class="bg-white border border-warmBorder rounded-2xl p-6 flex flex-col justify-between">
+        <!-- Stiker Vinyl A3+ -->
+        <article class="prod-card">
           <div>
-            <span class="text-xs font-bold text-batikBrown uppercase">Gratis Desain • Instansi &amp; Kantor</span>
-            <h3 class="font-heading font-extrabold text-xl mt-1 mb-2">Nama Dada Grafir Akrilik</h3>
-            <div class="font-heading font-extrabold text-lg text-warmGold mb-3">Rp 25.000 – Rp 35.000 / pcs</div>
-            <ul class="text-xs sm:text-sm text-batikBrown space-y-1 mb-4">
+            <span class="prod-tag">Anti Air &amp; Tahan Sobek</span>
+            <h3>Stiker Vinyl (A3+)</h3>
+            <div class="prod-price">Rp 16.000 – Rp 22.000 <small>/ lbr A3+</small></div>
+            <ul class="prod-specs">
+              <li>• Cetak Saja: <strong>Rp 16.000 / lembar</strong></li>
+              <li>• Cutting Kiss-Cut Saja: <strong>Rp 6.000 / lembar</strong></li>
+              <li>• Cetak + Cutting Rapi: <strong>Rp 22.000 / lembar</strong></li>
+              <li>• Ideal untuk botol minuman, frozen food &amp; outdoor.</li>
+            </ul>
+          </div>
+          <a class="btn-card" href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%2C%20saya%20mau%20cetak%20Stiker%20Vinyl%20A3%2B." target="_blank" rel="noopener">Pesan Stiker Vinyl</a>
+        </article>
+
+        <!-- Nama Dada Grafir Akrilik -->
+        <article class="prod-card">
+          <div>
+            <span class="prod-tag">Gratis Desain Nama &amp; Logo</span>
+            <h3>Nama Dada Grafir Akrilik</h3>
+            <div class="prod-price">Rp 25.000 – Rp 35.000 <small>/ pcs</small></div>
+            <ul class="prod-specs">
               <li>• Pengait Peniti: <strong>Rp 25.000 / pcs</strong></li>
               <li>• Pengait Magnet Kuat: <strong>Rp 35.000 / pcs</strong></li>
-              <li>• Cocok untuk guru, nakes, ASN, &amp; karyawan</li>
+              <li>• Bahan akrilik rapi &amp; elegan untuk ASN, guru, nakes &amp; toko.</li>
             </ul>
           </div>
-          <button type="button" data-select-product="nama_dada" class="quick-calc-btn w-full bg-studioBlack hover:bg-studioBlack/90 text-warmGold font-heading font-bold text-xs sm:text-sm py-3 rounded-xl transition-all cursor-pointer">
-            Hitung Nama Dada
-          </button>
-        </div>
+          <a class="btn-card" href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%2C%20saya%20mau%20pesan%20Nama%20Dada%20Grafir%20Akrilik." target="_blank" rel="noopener">Pesan Nama Dada</a>
+        </article>
 
-        <!-- Kartu 5 -->
-        <div class="bg-white border border-warmBorder rounded-2xl p-6 flex flex-col justify-between">
+        <!-- ID Card PVC -->
+        <article class="prod-card">
           <div>
-            <span class="text-xs font-bold text-batikBrown uppercase">Kartu Karyawan &amp; Panitia</span>
-            <h3 class="font-heading font-extrabold text-xl mt-1 mb-2">ID Card PVC</h3>
-            <div class="font-heading font-extrabold text-lg text-warmGold mb-3">Rp 16.000 / pcs</div>
-            <p class="text-xs sm:text-sm text-batikBrown leading-relaxed mb-4">
-              Cetak ID Card bahan PVC tebal standar ATM dua sisi, warna tajam dan tahan air (harga Rp 16.000 untuk ID Card-nya saja).
-            </p>
+            <span class="prod-tag">Cetak Dua Sisi Tajam</span>
+            <h3>ID Card PVC</h3>
+            <div class="prod-price">Rp 16.000 <small>/ pcs (ID Card saja)</small></div>
+            <ul class="prod-specs">
+              <li>• Kartu PVC tebal standar ATM: <strong>Rp 16.000 / pcs</strong></li>
+              <li>• Warna tajam &amp; tidak mudah luntur.</li>
+              <li>• Tersedia opsi tambahan tali lanyard &amp; casing holder.</li>
+            </ul>
           </div>
-          <button type="button" data-select-product="id_card" class="quick-calc-btn w-full bg-studioBlack hover:bg-studioBlack/90 text-warmGold font-heading font-bold text-xs sm:text-sm py-3 rounded-xl transition-all cursor-pointer">
-            Hitung ID Card
-          </button>
-        </div>
+          <a class="btn-card" href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%2C%20saya%20mau%20cetak%20ID%20Card%20PVC." target="_blank" rel="noopener">Pesan ID Card PVC</a>
+        </article>
 
-        <!-- Kartu 6 -->
-        <div class="bg-white border border-warmBorder rounded-2xl p-6 flex flex-col justify-between">
+        <!-- Hangtag Art Karton 310 gsm -->
+        <article class="prod-card">
           <div>
-            <span class="text-xs font-bold text-batikBrown uppercase">Fashion, Batik &amp; Hampers</span>
-            <h3 class="font-heading font-extrabold text-xl mt-1 mb-2">Hangtag Art Karton 310 gsm</h3>
-            <div class="font-heading font-extrabold text-lg text-warmGold mb-3">Rp 550 / pcs</div>
-            <p class="text-xs sm:text-sm text-batikBrown leading-relaxed mb-4">
-              Bahan Art Karton 310 gsm tebal dan kaku lengkap dengan lubang tali. Minimal pemesanan 100 pcs.
-            </p>
+            <span class="prod-tag">Label Brand Batik &amp; Fashion</span>
+            <h3>Hangtag Art Karton 310 gsm</h3>
+            <div class="prod-price">Rp 550 <small>/ pcs (min. 100 pcs)</small></div>
+            <ul class="prod-specs">
+              <li>• Bahan Art Karton 310 gsm tebal &amp; kokoh.</li>
+              <li>• Sudah termasuk lubang tali (siap pasang).</li>
+              <li>• Minimal order <strong>100 pcs</strong> (Rp 55.000 / paket).</li>
+            </ul>
           </div>
-          <button type="button" data-select-product="hangtag" class="quick-calc-btn w-full bg-studioBlack hover:bg-studioBlack/90 text-warmGold font-heading font-bold text-xs sm:text-sm py-3 rounded-xl transition-all cursor-pointer">
-            Hitung Hangtag
-          </button>
-        </div>
+          <a class="btn-card" href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%2C%20saya%20mau%20cetak%20Hangtag%20Art%20Karton%20310gsm." target="_blank" rel="noopener">Pesan Hangtag</a>
+        </article>
       </div>
 
-      <!-- PANDUAN RINGKAS 4 KATEGORI STEMPEL FLASH -->
-      <div id="panduan-stempel" class="mt-10 bg-white border-2 border-warmGold/60 rounded-2xl p-6 sm:p-8">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 mb-6 border-b border-warmBorder">
+      <!-- PANDUAN 4 KATEGORI UKURAN STEMPEL FLASH -->
+      <div id="panduan-stempel" class="stamp-banner">
+        <div class="stamp-banner-top">
           <div>
-            <span class="inline-block text-xs font-bold uppercase tracking-wider bg-studioBlack text-warmGold px-3 py-1 rounded-full mb-2">
-              Panduan Praktis Stempel Flash
-            </span>
-            <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-studioBlack">
-              4 Kategori Ukuran Stempel Flash
-            </h3>
-            <p class="text-xs sm:text-sm text-batikBrown mt-1">
-              Pilih kategori ukuran yang sesuai, atau minta poster rincian kode ukuran lengkap via WhatsApp.
-            </p>
+            <h3>Panduan 4 Kategori Ukuran Stempel Flash</h3>
+            <p>Pilih kategori ukuran sesuai kebutuhan kantor, toko, atau instansi Anda. Semua sudah terisi tinta otomatis (tanpa bantalan) dan siap pakai.</p>
           </div>
-          <a
-            href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%20Pekalongan%2C%20boleh%20minta%20kirim%20poster%20panduan%20ukuran%20lengkap%20stempel%20flash%3F"
-            target="_blank"
-            rel="noopener"
-            class="inline-flex items-center justify-center bg-studioBlack hover:bg-studioBlack/90 text-warmGold font-heading font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition-all shrink-0"
-          >
-            Minta Poster Ukuran Lengkap via WA ↗
-          </a>
+          <div class="stamp-illustrations" aria-hidden="true">
+            <!-- Ilustrasi Stempel Bulat Gagang Merah -->
+            <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+              <rect x="24" y="6" width="16" height="14" rx="7" fill="#DC2626"/>
+              <rect x="28" y="18" width="8" height="10" fill="#991B1B"/>
+              <rect x="14" y="28" width="36" height="18" rx="9" fill="#EF4444"/>
+              <rect x="12" y="46" width="40" height="8" rx="3" fill="#1A1A1A" stroke="#D4A338" stroke-width="1.5"/>
+            </svg>
+            <!-- Ilustrasi Stempel Persegi Gagang Merah -->
+            <svg width="64" height="54" viewBox="0 0 76 64" fill="none">
+              <rect x="26" y="6" width="24" height="12" rx="6" fill="#DC2626"/>
+              <rect x="33" y="17" width="10" height="9" fill="#991B1B"/>
+              <rect x="10" y="26" width="56" height="20" rx="6" fill="#EF4444"/>
+              <rect x="8" y="46" width="60" height="8" rx="3" fill="#1A1A1A" stroke="#D4A338" stroke-width="1.5"/>
+            </svg>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <button type="button" data-stamp-variant="0" class="stamp-cat-btn text-left bg-kraftCream hover:bg-studioBlack hover:text-kraftCream border border-warmBorder rounded-xl p-4 transition-all cursor-pointer group">
-            <div class="text-[11px] font-bold uppercase text-batikBrown group-hover:text-warmGold">Kategori 1 • Mini</div>
-            <div class="font-heading font-extrabold text-base mt-1">Mini &amp; Gantungan Kunci</div>
-            <div class="font-heading font-extrabold text-base text-warmGold my-1.5">Mulai Rp 60.000</div>
-            <p class="text-xs text-batikBrown group-hover:text-kraftCream/80">GK 10 28, D17, 13 35, 13 40, 15 45 (± 0,8×2,6 s/d 1,3×4,3 cm)</p>
-          </button>
+        <div class="stamp-grid">
+          <div class="stamp-tier">
+            <div>
+              <div class="tier-img"><img src="ilustrasi-stempel-gantungan-kunci.jpg" alt="Ilustrasi stempel flash mini gantungan kunci warna-warni" loading="lazy" onerror="this.parentNode.remove()" /><span class="ilustrasi">Ilustrasi</span></div>
+              <span class="stamp-tier-badge">Kategori 1 • Praktis</span>
+              <h4>Mini &amp; Gantungan Kunci</h4>
+              <div class="stamp-tier-price">Mulai Rp 60.000</div>
+              <p>Kode: GK 10 28, D17, 13 35, 13 40, 15 45. Cocok untuk stempel nama/NIP dokter, perawat, tanda tangan kecil &amp; gantungan kunci.</p>
+            </div>
+            <a class="btn-tier" href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%2C%20saya%20mau%20pesan%20Stempel%20Flash%20Mini%20%2F%20Gantungan%20Kunci%20(mulai%2060k)." target="_blank" rel="noopener">Pilih Kategori Mini</a>
+          </div>
 
-          <button type="button" data-stamp-variant="1" class="stamp-cat-btn text-left bg-kraftCream hover:bg-studioBlack hover:text-kraftCream border border-warmBorder rounded-xl p-4 transition-all cursor-pointer group">
-            <div class="text-[11px] font-bold uppercase text-batikBrown group-hover:text-warmGold">Kategori 2 • Standar</div>
-            <div class="font-heading font-extrabold text-base mt-1">Standar Kantor &amp; Toko</div>
-            <div class="font-heading font-extrabold text-base text-warmGold my-1.5">Rp 70.000 – Rp 90.000</div>
-            <p class="text-xs text-batikBrown group-hover:text-kraftCream/80">17 55, 22 43, 22 55, Bulat D23–D35, Kotak 22–35</p>
-          </button>
+          <div class="stamp-tier popular">
+            <div>
+              <span class="stamp-tier-badge">Kategori 2 • Paling Laris</span>
+              <h4>Standar Kantor &amp; Toko</h4>
+              <div class="stamp-tier-price">Rp 85.000</div>
+              <p>Kode: 17 55, 22 43, 22 55, Bulat D23–D35, Kotak 22–35. Ukuran paling ideal untuk stempel resmi toko, perusahaan, RT/RW &amp; sekolah.</p>
+            </div>
+            <a class="btn-tier" href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%2C%20saya%20mau%20pesan%20Stempel%20Flash%20Standar%20Kantor%20%2F%20Toko%20(Rp%2085.000)." target="_blank" rel="noopener">Pilih Standar Kantor (85k)</a>
+          </div>
 
-          <button type="button" data-stamp-variant="2" class="stamp-cat-btn text-left bg-kraftCream hover:bg-studioBlack hover:text-kraftCream border border-warmBorder rounded-xl p-4 transition-all cursor-pointer group">
-            <div class="text-[11px] font-bold uppercase text-batikBrown group-hover:text-warmGold">Kategori 3 • Besar</div>
-            <div class="font-heading font-extrabold text-base mt-1">Ukuran Besar &amp; Lunas</div>
-            <div class="font-heading font-extrabold text-base text-warmGold my-1.5">Rp 95.000 – Rp 130.000</div>
-            <p class="text-xs text-batikBrown group-hover:text-kraftCream/80">27 67, 32 55, 43 55, Bulat D40–D51, Kotak 40–45</p>
-          </button>
+          <div class="stamp-tier">
+            <div>
+              <span class="stamp-tier-badge">Kategori 3 • Area Luas</span>
+              <h4>Ukuran Besar &amp; Lunas</h4>
+              <div class="stamp-tier-price">Rp 95.000 – Rp 130.000</div>
+              <p>Kode: 27 67, 32 55, 43 55, Bulat D40–D51, Kotak 40–45. Pas untuk stempel LUNAS faktur, panitia acara, atau logo dengan teks panjang.</p>
+            </div>
+            <a class="btn-tier" href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%2C%20saya%20mau%20pesan%20Stempel%20Flash%20Ukuran%20Besar%20%2F%20Lunas." target="_blank" rel="noopener">Pilih Kategori Besar</a>
+          </div>
 
-          <button type="button" data-stamp-variant="3" class="stamp-cat-btn text-left bg-kraftCream hover:bg-studioBlack hover:text-kraftCream border border-warmBorder rounded-xl p-4 transition-all cursor-pointer group">
-            <div class="text-[11px] font-bold uppercase text-batikBrown group-hover:text-warmGold">Kategori 4 • Jumbo</div>
-            <div class="font-heading font-extrabold text-base mt-1">Ukuran Jumbo &amp; Seri IT</div>
-            <div class="font-heading font-extrabold text-base text-warmGold my-1.5">Rp 145.000 – Rp 245.000</div>
-            <p class="text-xs text-batikBrown group-hover:text-kraftCream/80">32×103, 43×103, 66×103, Seri IT Jumbo (kemasan dus/karung)</p>
-          </button>
+          <div class="stamp-tier">
+            <div>
+              <span class="stamp-tier-badge">Kategori 4 • Ekstra Lebar</span>
+              <h4>Ukuran Jumbo &amp; Seri IT</h4>
+              <div class="stamp-tier-price">Rp 145.000 – Rp 245.000</div>
+              <p>Kode: 32×103, 43×103, 66×103, Seri IT Jumbo. Khusus untuk cap kemasan dus/kardus, tabel verifikasi dokumen &amp; kebutuhan industri.</p>
+            </div>
+            <a class="btn-tier" href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%2C%20saya%20mau%20pesan%20Stempel%20Flash%20Jumbo%20%2F%20Seri%20IT." target="_blank" rel="noopener">Pilih Kategori Jumbo</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== KALKULATOR ESTIMASI HARGA ==================== -->
-  <section id="kalkulator" class="py-12 sm:py-16 px-4 sm:px-6 bg-white border-y border-warmBorder">
-    <div class="max-w-4xl mx-auto">
-      <div class="text-center mb-8">
-        <span class="inline-block text-xs font-bold uppercase tracking-wider bg-studioBlack text-warmGold px-3.5 py-1 rounded-full mb-2">
-          Simulasi Cepat
-        </span>
-        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl">Kalkulator Estimasi Biaya Cetak</h2>
-        <p class="text-sm text-batikBrown mt-1">Pilih jenis produk dan jumlah pesanan, lalu kirim langsung ke WhatsApp Raka Art.</p>
+  <!-- KALKULATOR ESTIMASI HARGA -->
+  <section id="kalkulator" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Simulasi Biaya Otomatis</span>
+        <h2 class="section-title">Kalkulator Estimasi Harga Cetak</h2>
+        <p class="section-desc">Hitung perkiraan total pesanan Anda secara instan, lalu kirim rinciannya langsung ke WhatsApp Raka Art Pekalongan.</p>
       </div>
 
-      <div class="bg-kraftCream border border-warmBorder rounded-2xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-        <div class="md:col-span-7 space-y-4">
-          <div>
-            <label for="calcProduct" class="block text-xs font-bold uppercase text-studioBlack mb-1.5">Pilih Produk</label>
-            <select id="calcProduct" class="w-full bg-white border border-warmBorder rounded-xl px-3.5 py-3 text-sm font-medium focus:outline-none focus:border-studioBlack">
-              <option value="stempel">Stempel Flash Otomatis</option>
-              <option value="stiker_chromo">Stiker Chromo (Lembar A3+)</option>
-              <option value="stiker_vinyl">Stiker Vinyl Tahan Air (Lembar A3+)</option>
-              <option value="nama_dada">Nama Dada Grafir Akrilik</option>
-              <option value="id_card">ID Card PVC (ID Card Saja)</option>
-              <option value="hangtag">Hangtag Art Karton 310 gsm (Min. 100 pcs)</option>
-              <option value="spanduk">Spanduk / Banner MMT (Meteran)</option>
+      <div class="calc-box">
+        <div class="calc-grid">
+          <div class="form-group full">
+            <label for="calcProduct">Pilih Produk / Layanan Cetak</label>
+            <select id="calcProduct" class="form-control">
+              <option value="stempel_mini" data-price="60000" data-unit="pcs" data-min="1">Stempel Flash — Mini / Gantungan Kunci (Rp 60.000 / pcs)</option>
+              <option value="stempel_standar" data-price="85000" data-unit="pcs" data-min="1" selected>Stempel Flash — Standar Kantor &amp; Toko (Rp 85.000 / pcs)</option>
+              <option value="stempel_besar" data-price="95000" data-max="130000" data-unit="pcs" data-min="1">Stempel Flash — Ukuran Besar / Lunas (Mulai Rp 95.000 / pcs)</option>
+              <option value="stempel_jumbo" data-price="145000" data-max="245000" data-unit="pcs" data-min="1">Stempel Flash — Ukuran Jumbo / Seri IT (Mulai Rp 145.000 / pcs)</option>
+              <option value="chromo_cetak" data-price="10000" data-unit="lembar A3+" data-min="1">Stiker Chromo A3+ — Cetak Saja (Rp 10.000 / lbr)</option>
+              <option value="chromo_cutting" data-price="6000" data-unit="lembar A3+" data-min="1">Stiker Chromo A3+ — Cutting Saja (Rp 6.000 / lbr)</option>
+              <option value="chromo_full" data-price="16000" data-unit="lembar A3+" data-min="1">Stiker Chromo A3+ — Cetak + Cutting (Rp 16.000 / lbr)</option>
+              <option value="vinyl_cetak" data-price="16000" data-unit="lembar A3+" data-min="1">Stiker Vinyl A3+ — Cetak Saja (Rp 16.000 / lbr)</option>
+              <option value="vinyl_cutting" data-price="6000" data-unit="lembar A3+" data-min="1">Stiker Vinyl A3+ — Cutting Saja (Rp 6.000 / lbr)</option>
+              <option value="vinyl_full" data-price="22000" data-unit="lembar A3+" data-min="1">Stiker Vinyl A3+ — Cetak + Cutting (Rp 22.000 / lbr)</option>
+              <option value="hangtag" data-price="550" data-unit="pcs" data-min="100">Hangtag Art Karton 310 gsm (Rp 550 / pcs — Min. 100 pcs)</option>
+              <option value="idcard" data-price="16000" data-unit="pcs" data-min="1">ID Card PVC — ID Card Saja (Rp 16.000 / pcs)</option>
+              <option value="nametag_peniti" data-price="25000" data-unit="pcs" data-min="1">Nama Dada Grafir Akrilik — Pakai Peniti (Rp 25.000 / pcs)</option>
+              <option value="nametag_magnet" data-price="35000" data-unit="pcs" data-min="1">Nama Dada Grafir Akrilik — Pakai Magnet (Rp 35.000 / pcs)</option>
+              <option value="mmt" data-price="25000" data-unit="m²" data-min="1">Spanduk / Banner MMT Outdoor (Rp 25.000 / m²)</option>
             </select>
           </div>
 
-          <div>
-            <label for="calcVariant" class="block text-xs font-bold uppercase text-studioBlack mb-1.5">Pilih Varian / Layanan</label>
-            <select id="calcVariant" class="w-full bg-white border border-warmBorder rounded-xl px-3.5 py-3 text-sm font-medium focus:outline-none focus:border-studioBlack"></select>
+          <div class="form-group" id="qtyGroup">
+            <label for="calcQty">Jumlah Pesanan (<span id="unitLabel">pcs</span>)</label>
+            <input type="number" id="calcQty" class="form-control" value="1" min="1" inputmode="numeric" />
+            <div class="calc-min" id="calcMin" role="status"></div>
           </div>
 
-          <div id="dimensionFields" class="hidden grid-cols-2 gap-3">
-            <div>
-              <label for="calcLength" class="block text-xs font-bold uppercase text-studioBlack mb-1.5">Panjang (Meter)</label>
-              <input id="calcLength" type="number" step="0.5" min="0.5" value="2" class="w-full bg-white border border-warmBorder rounded-xl px-3.5 py-2.5 text-sm font-semibold" />
-            </div>
-            <div>
-              <label for="calcWidth" class="block text-xs font-bold uppercase text-studioBlack mb-1.5">Lebar (Meter)</label>
-              <input id="calcWidth" type="number" step="0.5" min="0.5" value="1" class="w-full bg-white border border-warmBorder rounded-xl px-3.5 py-2.5 text-sm font-semibold" />
+          <div class="form-group" id="mmtWidthGroup" style="display: none;">
+            <label for="calcWidth">Panjang × Lebar Spanduk (Meter)</label>
+            <div style="display: flex; gap: 8px;">
+              <input type="number" id="calcLength" class="form-control" value="2" min="0.5" step="0.5" placeholder="Panjang (m)" />
+              <input type="number" id="calcWidth" class="form-control" value="1" min="0.5" step="0.5" placeholder="Lebar (m)" />
             </div>
           </div>
 
-          <div>
-            <label for="calcQty" class="block text-xs font-bold uppercase text-studioBlack mb-1.5">Jumlah Pesanan (<span id="qtyUnitLabel">pcs</span>)</label>
-            <input id="calcQty" type="number" min="1" value="1" class="w-full bg-white border border-warmBorder rounded-xl px-3.5 py-2.5 text-sm font-semibold" />
-            <p id="minQtyHint" class="text-xs text-batikBrown mt-1"></p>
-          </div>
-
-          <div>
-            <label for="calcNotes" class="block text-xs font-bold uppercase text-studioBlack mb-1.5">Catatan / Ukuran / Nama Usaha (Opsional)</label>
-            <input id="calcNotes" type="text" placeholder="Contoh: Stempel bulat D35 tinta biru, atau stiker diameter 5 cm" class="w-full bg-white border border-warmBorder rounded-xl px-3.5 py-2.5 text-sm" />
+          <div class="form-group">
+            <label for="calcNote">Catatan Tambahan (Opsional)</label>
+            <input type="text" id="calcNote" class="form-control" placeholder="Contoh: Tinta biru, ukuran bulat D32, atau kirim ke Kraton" />
           </div>
         </div>
 
-        <div class="md:col-span-5 bg-studioBlack text-kraftCream rounded-2xl p-6 flex flex-col justify-between">
-          <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-warmGold mb-2">Perkiraan Total Biaya</div>
-            <div id="calcTotalDisplay" class="font-heading font-extrabold text-3xl text-warmGold mb-2">Rp 60.000</div>
-            <p id="calcBreakdownText" class="text-xs text-kraftCream/75 leading-relaxed mb-5">1 pcs × Rp 60.000</p>
+        <div class="calc-result">
+          <div class="calc-result-info">
+            <span>Perkiraan Total Biaya:</span>
+            <div class="calc-result-total" id="calcTotal">Rp 85.000</div>
+            <div class="calc-result-note" id="calcBreakdown">1 pcs × Rp 85.000 (Stempel Flash — Standar Kantor &amp; Toko)</div>
           </div>
-
-          <button
-            type="button"
-            id="orderCalcWaBtn"
-            class="w-full bg-warmGold hover:bg-warmGoldHover text-studioBlack font-heading font-extrabold text-sm py-3.5 px-4 rounded-xl transition-all cursor-pointer"
-          >
-            Kirim Pesanan ke WhatsApp →
-          </button>
+          <div class="calc-actions">
+            <button type="button" class="btn-add" id="btnAddCalc">+ Tambah ke daftar</button>
+            <a class="btn-wa-calc" id="btnSendCalcWa" href="https://wa.me/6288227638165" target="_blank" rel="noopener">Pesan &amp; Kirim ke WA</a>
+          </div>
         </div>
+        <div class="cart" id="calcCart" aria-live="polite"></div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 3 PAKET BRANDING & DIGITAL UMKM ==================== -->
-  <section id="paket-umkm" class="py-12 sm:py-16 px-4 sm:px-6 bg-kraftCream">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="inline-block text-xs font-bold uppercase tracking-wider bg-studioBlack text-warmGold px-3.5 py-1 rounded-full mb-2">
-          Solusi Naik Kelas UMKM Pekalongan
-        </span>
-        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-studioBlack">
-          Paket Branding &amp; Jualan Online Terima Beres
-        </h2>
-        <p class="text-sm text-batikBrown mt-2">
-          Rapikan tampilan merek, kemasan produk, hingga etalase Google Maps &amp; Katalog Web WhatsApp usaha Anda.
+  <!-- GALERI BUKTI HASIL CETAK -->
+  <section id="galeri" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Portofolio Produksi</span>
+        <h2 class="section-title">Galeri Bukti Hasil Cetak</h2>
+        <p class="section-desc">Dokumentasi hasil pengerjaan nyata dari workshop Raka Art Pekalongan. Klik foto untuk memperbesar atau pesan model serupa.</p>
+      </div>
+
+      <div class="galeri-note" id="galeriNote" hidden>Foto hasil cetak asli sedang diunggah. Butuh contoh terbaru? <a href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%2C%20boleh%20minta%20foto%20contoh%20hasil%20cetak%3F" target="_blank" rel="noopener">Minta foto contoh via WA</a>.</div>
+      <div class="filter-bar" role="group" aria-label="Filter Galeri">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Semua Hasil</button>
+        <button type="button" class="filter-btn" data-filter="stempel" aria-pressed="false">Stempel Flash</button>
+        <button type="button" class="filter-btn" data-filter="atribut" aria-pressed="false">Nama Dada</button>
+        <button type="button" class="filter-btn" data-filter="kemasan" aria-pressed="false">Stiker &amp; Hangtag</button>
+        <button type="button" class="filter-btn" data-filter="branding" aria-pressed="false">Desain Logo</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Item 1 -->
+        <article class="gal-card" data-cat="stempel">
+          <div class="gal-media" role="button" tabindex="0" aria-label="Perbesar foto" onclick="openLightbox('WhatsApp%20Image%202026-12-13%20at%2009.23.04.jpeg', 'Stempel Flash Standar Kantor & Toko (Rp 85.000)', 'Stempel Flash')">
+            <img loading="lazy" src="WhatsApp%20Image%202026-12-13%20at%2009.23.04.jpeg" alt="Hasil cetak Stempel Flash Raka Art Pekalongan" onerror="handleImgFallback(this, 'Stempel Flash 85k')" />
+            <span class="gal-zoom-badge">Perbesar Foto</span>
+          </div>
+          <div class="gal-body">
+            <div>
+              <h4>Stempel Flash Standar Kantor</h4>
+              <p>Hasil cap tajam anti meluber, gagang kokoh, pengerjaan kilat 1 jam jadi.</p>
+            </div>
+            <div class="gal-actions">
+              <button type="button" class="btn-gal-view" onclick="openLightbox('WhatsApp%20Image%202026-12-13%20at%2009.23.04.jpeg', 'Stempel Flash Standar Kantor & Toko (Rp 85.000)', 'Stempel Flash')">Lihat</button>
+              <a class="btn-gal-wa" href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%2C%20saya%20mau%20pesan%20Stempel%20Flash%20seperti%20di%20galeri." target="_blank" rel="noopener">Pesan Serupa</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 2 -->
+        <article class="gal-card" data-cat="atribut">
+          <div class="gal-media" role="button" tabindex="0" aria-label="Perbesar foto" onclick="openLightbox('WhatsApp%20Image%202026-12-13%20at%2009.23.07.jpeg', 'Nama Dada Grafir Akrilik Peniti & Magnet', 'Nama Dada Grafir Akrilik')">
+            <img src="WhatsApp%20Image%202026-12-13%20at%2009.23.07.jpeg" alt="Hasil produksi Nama Dada Grafir Akrilik Raka Art" onerror="handleImgFallback(this, 'Nama Dada Akrilik')" />
+            <span class="gal-zoom-badge">Perbesar Foto</span>
+          </div>
+          <div class="gal-body">
+            <div>
+              <h4>Nama Dada Grafir Akrilik</h4>
+              <p>Ukiran rapi &amp; kontras tinggi, tersedia pilihan pengait peniti (25k) atau magnet (35k).</p>
+            </div>
+            <div class="gal-actions">
+              <button type="button" class="btn-gal-view" onclick="openLightbox('WhatsApp%20Image%202026-12-13%20at%2009.23.07.jpeg', 'Nama Dada Grafir Akrilik Peniti & Magnet', 'Nama Dada Grafir Akrilik')">Lihat</button>
+              <a class="btn-gal-wa" href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%2C%20saya%20mau%20pesan%20Nama%20Dada%20Akrilik%20seperti%20di%20galeri." target="_blank" rel="noopener">Pesan Serupa</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 3 -->
+        <article class="gal-card" data-cat="kemasan">
+          <div class="gal-media" role="button" tabindex="0" aria-label="Perbesar foto" onclick="openLightbox('WhatsApp%20Image%202026-12-13%20at%2009.35.57.jpeg', 'Stiker Label Kemasan Chromo & Vinyl Die-Cut A3+', 'Stiker Label Kemasan')">
+            <img src="WhatsApp%20Image%202026-12-13%20at%2009.35.57.jpeg" alt="Hasil cetak Stiker Label Kemasan UMKM Raka Art" onerror="handleImgFallback(this, 'Stiker Label A3+')" />
+            <span class="gal-zoom-badge">Perbesar Foto</span>
+          </div>
+          <div class="gal-body">
+            <div>
+              <h4>Stiker Label Kemasan &amp; Cutting</h4>
+              <p>Potong pola presisi sesuai bentuk logo produk UMKM, tinggal kelupas dan tempel.</p>
+            </div>
+            <div class="gal-actions">
+              <button type="button" class="btn-gal-view" onclick="openLightbox('WhatsApp%20Image%202026-12-13%20at%2009.35.57.jpeg', 'Stiker Label Kemasan Chromo & Vinyl Die-Cut A3+', 'Stiker Label Kemasan')">Lihat</button>
+              <a class="btn-gal-wa" href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%2C%20saya%20mau%20cetak%20Stiker%20Label%20Kemasan%20seperti%20di%20galeri." target="_blank" rel="noopener">Pesan Serupa</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 4 -->
+        <article class="gal-card" data-cat="kemasan">
+          <div class="gal-media" role="button" tabindex="0" aria-label="Perbesar foto" onclick="openLightbox('WhatsApp%20Image%202026-12-13%20at%2009.35.56.jpeg', 'Stiker Label Hologram untuk Produk Kosmetik', 'Stiker Hologram')">
+            <img src="WhatsApp%20Image%202026-12-13%20at%2009.35.56.jpeg" alt="Hasil cetak stiker label hologram Raka Art Pekalongan" loading="lazy" onerror="handleImgFallback(this, 'Stiker Hologram')" />
+            <span class="gal-zoom-badge">Perbesar Foto</span>
+          </div>
+          <div class="gal-body">
+            <div>
+              <h4>Stiker Label Hologram</h4>
+              <p>Efek kilau hologram untuk kemasan kosmetik &amp; skincare, potong rapi siap tempel.</p>
+            </div>
+            <div class="gal-actions">
+              <button type="button" class="btn-gal-view" onclick="openLightbox('WhatsApp%20Image%202026-12-13%20at%2009.35.56.jpeg', 'Stiker Label Hologram untuk Produk Kosmetik', 'Stiker Hologram')">Lihat</button>
+              <a class="btn-gal-wa" href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%2C%20saya%20mau%20cetak%20Stiker%20Hologram%20seperti%20di%20galeri." target="_blank" rel="noopener">Pesan Serupa</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 5 -->
+        <article class="gal-card" data-cat="kemasan">
+          <div class="gal-media" role="button" tabindex="0" aria-label="Perbesar foto" onclick="openLightbox('WhatsApp%20Image%202026-12-13%20at%2009.35.57%20%281%29.jpeg', 'Stiker Die-Cut Produk Snack', 'Stiker Die-Cut')">
+            <img src="WhatsApp%20Image%202026-12-13%20at%2009.35.57%20%281%29.jpeg" alt="Hasil cetak stiker die-cut produk snack Raka Art Pekalongan" loading="lazy" onerror="handleImgFallback(this, 'Stiker Die-Cut')" />
+            <span class="gal-zoom-badge">Perbesar Foto</span>
+          </div>
+          <div class="gal-body">
+            <div>
+              <h4>Stiker Die-Cut Mengikuti Bentuk Logo</h4>
+              <p>Dipotong mengikuti bentuk desain, warna tajam, mudah dikelupas.</p>
+            </div>
+            <div class="gal-actions">
+              <button type="button" class="btn-gal-view" onclick="openLightbox('WhatsApp%20Image%202026-12-13%20at%2009.35.57%20%281%29.jpeg', 'Stiker Die-Cut Produk Snack', 'Stiker Die-Cut')">Lihat</button>
+              <a class="btn-gal-wa" href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%2C%20saya%20mau%20cetak%20Stiker%20Die-Cut%20seperti%20di%20galeri." target="_blank" rel="noopener">Pesan Serupa</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 6 -->
+        <article class="gal-card" data-cat="branding">
+          <div class="gal-media" role="button" tabindex="0" aria-label="Perbesar foto" onclick="openLightbox('WhatsApp%20Image%202026-12-13%20at%2009.23.08.jpeg', 'Desain Logo & Identitas Usaha', 'Desain Logo')">
+            <img src="WhatsApp%20Image%202026-12-13%20at%2009.23.08.jpeg" alt="Logo Raka Art Pekalongan, contoh desain identitas usaha" onerror="handleImgFallback(this, 'Paket Branding UMKM')" />
+            <span class="gal-zoom-badge">Perbesar Foto</span>
+          </div>
+          <div class="gal-body">
+            <div>
+              <h4>Desain Logo &amp; Identitas Usaha</h4>
+              <p>Contoh desain logo kami: identitas Raka Art sendiri. Bisa dibuatkan untuk usahamu di paket UMKM.</p>
+            </div>
+            <div class="gal-actions">
+              <button type="button" class="btn-gal-view" onclick="openLightbox('WhatsApp%20Image%202026-12-13%20at%2009.23.08.jpeg', 'Desain Logo & Identitas Usaha', 'Desain Logo')">Lihat</button>
+              <a class="btn-gal-wa" href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%2C%20saya%20tertarik%20Paket%20Branding%20UMKM%20seperti%20di%20galeri." target="_blank" rel="noopener">Pesan Serupa</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 PAKET BRANDING & DIGITAL UMKM -->
+  <section id="paket-umkm" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Solusi Naik Kelas UMKM Pekalongan</span>
+        <h2 class="section-title">Paket Branding &amp; Jualan Online Terima Beres</h2>
+        <p class="section-desc">
+          Tidak hanya cetak, Raka Art membantu merapikan identitas merek, kemasan produk, hingga etalase Google Maps &amp; Katalog Web WhatsApp usaha Anda.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-        <!-- PKT-01 -->
-        <article class="bg-white border border-warmBorder rounded-2xl p-6 flex flex-col justify-between">
+      <div class="umkm-grid">
+        <!-- PAKET 1 -->
+        <article class="pkg-card">
           <div>
-            <span class="text-xs font-bold text-warmGold">KODE: PKT-01</span>
-            <h3 class="font-heading font-extrabold text-xl mt-1 mb-1">Paket UMKM Siap Jualan</h3>
-            <p class="text-xs text-batikBrown mb-4">Cocok untuk usaha rumahan baru, kuliner, &amp; reseller pemula.</p>
-            <div class="py-3 border-y border-warmBorder mb-4">
-              <span class="block text-xs text-batikBrown">Harga Paket</span>
-              <span class="font-heading font-extrabold text-2xl text-studioBlack">Rp 229.000</span>
+            <span class="pkg-code">KODE: PKT-01</span>
+            <h3 class="pkg-name">Paket UMKM Siap Jualan</h3>
+            <p class="pkg-target">Cocok untuk usaha rumahan baru, kuliner, &amp; reseller pemula.</p>
+            <div class="pkg-price-box">
+              <small>Harga Paket Terima Beres</small>
+              <div class="pkg-price">Rp 229.000</div>
             </div>
-            <ul class="space-y-2.5 text-xs sm:text-sm mb-6">
-              <li><strong class="text-warmGold">✓</strong> Desain Logo Usaha (2 opsi konsep, revisi 2x)</li>
-              <li><strong class="text-warmGold">✓</strong> Desain Stiker Label Kemasan / Hangtag</li>
-              <li><strong class="text-warmGold">✓</strong> <strong>100 pcs</strong> Stiker Vinyl/Chromo potong siap tempel</li>
-              <li><strong class="text-warmGold">✓</strong> <strong>1 pcs</strong> Stempel Flash Toko / Lunas</li>
-              <li><strong class="text-warmGold">✓</strong> File master desain siap cetak ulang</li>
+            <ul class="pkg-list">
+              <li><span class="pkg-check">✓</span><span>Desain Logo Usaha (2 opsi konsep, gratis revisi 2x)</span></li>
+              <li><span class="pkg-check">✓</span><span>Desain Stiker Label Kemasan / Hangtag</span></li>
+              <li><span class="pkg-check">✓</span><span><strong>100 pcs</strong> Stiker Vinyl / Chromo potong siap tempel</span></li>
+              <li><span class="pkg-check">✓</span><span><strong>1 pcs</strong> Stempel Flash Toko / Lunas</span></li>
+              <li><span class="pkg-check">✓</span><span>File master desain siap untuk cetak ulang</span></li>
             </ul>
           </div>
-          <a href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%20Pekalongan%2C%20saya%20tertarik%20Paket%20UMKM%20Siap%20Jualan%20(PKT-01)%20Rp%20229.000." target="_blank" rel="noopener" class="block text-center bg-studioBlack hover:bg-studioBlack/90 text-warmGold font-heading font-bold text-sm py-3 rounded-xl transition-all">
-            Pesan &amp; Konsultasi Gratis
+          <a class="btn-pkg" href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%20Pekalongan%2C%20saya%20tertarik%20Paket%20UMKM%20Siap%20Jualan%20(PKT-01%20-%20Rp%20229.000)." target="_blank" rel="noopener">
+            Pesan Paket PKT-01
           </a>
         </article>
 
-        <!-- PKT-02 (UNGGULAN) -->
-        <article class="bg-studioBlack text-kraftCream border-2 border-warmGold rounded-2xl p-6 flex flex-col justify-between relative shadow-lg">
-          <span class="absolute -top-3 right-5 bg-warmGold text-studioBlack text-[11px] font-extrabold uppercase px-3 py-0.5 rounded-full">
-            Paling Diminati
-          </span>
+        <!-- PAKET 2 (UNGGULAN) -->
+        <article class="pkg-card featured">
+          <span class="pkg-ribbon">Paling Diminati</span>
           <div>
-            <span class="text-xs font-bold text-warmGold">KODE: PKT-02</span>
-            <h3 class="font-heading font-extrabold text-xl mt-1 mb-1">Paket Toko Laris di Google</h3>
-            <p class="text-xs text-kraftCream/75 mb-4">Cocok untuk warung makan, kedai kopi, konveksi batik, &amp; jasa lokal.</p>
-            <div class="py-3 border-y border-warmGold/30 mb-4">
-              <span class="block text-xs text-kraftCream/75">Harga Paket</span>
-              <span class="font-heading font-extrabold text-2xl text-warmGold">Rp 439.000</span>
+            <span class="pkg-code">KODE: PKT-02</span>
+            <h3 class="pkg-name">Paket Toko Laris di Google</h3>
+            <p class="pkg-target">Cocok untuk warung makan, kedai kopi, konveksi batik, &amp; jasa lokal.</p>
+            <div class="pkg-price-box">
+              <small>Harga Paket Terima Beres</small>
+              <div class="pkg-price">Rp 439.000</div>
             </div>
-            <ul class="space-y-2.5 text-xs sm:text-sm mb-6">
-              <li><strong class="text-warmGold">✓</strong> Pembuatan &amp; Optimasi <strong>Google Maps</strong> + tombol WA</li>
-              <li><strong class="text-warmGold">✓</strong> <strong>Website Katalog Praktis</strong> (tanpa biaya bulanan) langsung ke WA</li>
-              <li><strong class="text-warmGold">✓</strong> Setup <strong>WhatsApp Business</strong> (etalase &amp; balasan otomatis)</li>
-              <li><strong class="text-warmGold">✓</strong> <strong>1 pcs</strong> Stand Akrilik / Stiker Meja QR Code</li>
+            <ul class="pkg-list">
+              <li><span class="pkg-check">✓</span><span>Pembuatan &amp; Optimasi <strong>Google Maps</strong> (Profil Bisnis Google + tombol WA)</span></li>
+              <li><span class="pkg-check">✓</span><span><strong>Website Katalog Praktis</strong> langsung terhubung ke WA, tanpa biaya hosting bulanan (domain sendiri opsional, biaya tahunan domain)</span></li>
+              <li><span class="pkg-check">✓</span><span>Setup <strong>WhatsApp Business</strong> (etalase produk &amp; balasan otomatis)</span></li>
+              <li><span class="pkg-check">✓</span><span><strong>1 pcs</strong> Stand Akrilik / Stiker Meja QR Code Katalog &amp; Ulasan</span></li>
             </ul>
           </div>
-          <a href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%20Pekalongan%2C%20saya%20tertarik%20Paket%20Toko%20Laris%20di%20Google%20(PKT-02)%20Rp%20439.000." target="_blank" rel="noopener" class="block text-center bg-warmGold hover:bg-warmGoldHover text-studioBlack font-heading font-extrabold text-sm py-3 rounded-xl transition-all">
-            Pesan &amp; Konsultasi Gratis
+          <a class="btn-pkg" href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%20Pekalongan%2C%20saya%20tertarik%20Paket%20Toko%20Laris%20di%20Google%20(PKT-02%20-%20Rp%20439.000)." target="_blank" rel="noopener">
+            Pesan Paket PKT-02
           </a>
         </article>
 
-        <!-- PKT-03 -->
-        <article class="bg-white border border-warmBorder rounded-2xl p-6 flex flex-col justify-between">
+        <!-- PAKET 3 -->
+        <article class="pkg-card">
           <div>
-            <span class="text-xs font-bold text-warmGold">KODE: PKT-03</span>
-            <h3 class="font-heading font-extrabold text-xl mt-1 mb-1">Paket Juragan Digital</h3>
-            <p class="text-xs text-batikBrown mb-4">Solusi lengkap untuk usaha yang siap ekspansi online &amp; offline.</p>
-            <div class="py-3 border-y border-warmBorder mb-4">
-              <span class="block text-xs text-batikBrown">Mulai dari</span>
-              <span class="font-heading font-extrabold text-2xl text-studioBlack">Rp 850.000</span>
+            <span class="pkg-code">KODE: PKT-03</span>
+            <h3 class="pkg-name">Paket Juragan Digital</h3>
+            <p class="pkg-target">Solusi lengkap untuk usaha yang siap ekspansi online &amp; offline.</p>
+            <div class="pkg-price-box">
+              <small>Mulai dari</small>
+              <div class="pkg-price">Rp 850.000</div>
             </div>
-            <ul class="space-y-2.5 text-xs sm:text-sm mb-6">
-              <li><strong class="text-warmGold">✓</strong> Semua fasilitas <strong>PKT-01 + PKT-02</strong> (Branding + Maps + Web Katalog)</li>
-              <li><strong class="text-warmGold">✓</strong> <strong>15 Desain Template</strong> Konten Feed &amp; Story IG/TikTok</li>
-              <li><strong class="text-warmGold">✓</strong> <strong>3 Video Pendek</strong> promosi produk (Reels / TikTok)</li>
-              <li><strong class="text-warmGold">✓</strong> Pendampingan privat 2 jam cara promosi &amp; balas chat</li>
+            <ul class="pkg-list">
+              <li><span class="pkg-check">✓</span><span>Semua fasilitas <strong>PKT-01 + PKT-02</strong> (Logo, Stiker, Stempel, Google Maps &amp; Web Katalog)</span></li>
+              <li><span class="pkg-check">✓</span><span><strong>15 Desain Template</strong> Konten Feed &amp; Story IG/TikTok</span></li>
+              <li><span class="pkg-check">✓</span><span><strong>3 Video Pendek</strong> promosi produk (Reels / TikTok)</span></li>
+              <li><span class="pkg-check">✓</span><span>Pendampingan privat 2 jam cara promosi &amp; balas chat efektif</span></li>
             </ul>
           </div>
-          <a href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%20Pekalongan%2C%20saya%20tertarik%20Paket%20Juragan%20Digital%20(PKT-03)." target="_blank" rel="noopener" class="block text-center bg-studioBlack hover:bg-studioBlack/90 text-warmGold font-heading font-bold text-sm py-3 rounded-xl transition-all">
-            Pesan &amp; Konsultasi Gratis
+          <a class="btn-pkg" href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%20Pekalongan%2C%20saya%20tertarik%20Paket%20Juragan%20Digital%20(PKT-03%20-%20mulai%20Rp%20850.000)." target="_blank" rel="noopener">
+            Pesan Paket PKT-03
           </a>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ==================== FOOTER & WORKSHOP ==================== -->
-  <footer id="lokasi" class="bg-studioBlack text-kraftCream py-10 px-4 sm:px-6 border-t-4 border-warmGold">
-    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div>
-        <div class="font-heading font-extrabold text-lg">RAKA ART <span class="text-warmGold">PEKALONGAN</span></div>
-        <p class="text-xs sm:text-sm text-kraftCream/75 mt-1">
-          Jl. Kramatsari II Gg. 8 No. 9, Pekalongan Barat, Kota Pekalongan • WhatsApp: 0882-2763-8165
-        </p>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Raka Art Pekalongan</h4>
+          <p>Percetakan cepat &amp; partner solusi digital UMKM Pekalongan. Melayani pemesanan online praktis via WhatsApp dengan gratis pengantaran area Kota Pekalongan.</p>
+        </div>
+        <div>
+          <h4>Alamat Workshop</h4>
+          <p>Jl. Kramatsari II Gg. 8 No. 9, Kel. Pasirkratonkramat, Kec. Pekalongan Barat, Kota Pekalongan, Jawa Tengah 51113.</p>
+        </div>
+        <div>
+          <h4>Kontak &amp; Jam Layanan</h4>
+          <ul>
+            <li>WhatsApp: <strong>0882-2763-8165</strong></li>
+            <li>Layanan Online WA: 08.00 – 21.00 WIB</li>
+            <li>Website: rakastudio99.github.io/raka-art-pekalongan</li>
+          </ul>
+        </div>
       </div>
-      <div class="flex flex-wrap gap-3">
-        <a href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%20Pekalongan%2C%20saya%20mau%20konsultasi%20order." target="_blank" rel="noopener" class="bg-warmGold hover:bg-warmGoldHover text-studioBlack font-heading font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl">
-          WhatsApp: 0882-2763-8165
-        </a>
+      <div class="footer-bottom">
+        &copy; 2026 Raka Art Pekalongan — Percetakan &amp; Solusi Digital UMKM.
       </div>
     </div>
   </footer>
 
-  <!-- ==================== SCRIPT RINGAN (TANPA DEPENDENSI BERAT) ==================== -->
+  <!-- FLOATING WHATSAPP -->
+  <a class="wa-float" href="https://wa.me/6288227638165?text=Halo%20Raka%20Art%20Pekalongan%2C%20saya%20mau%20tanya%20order." target="_blank" rel="noopener" aria-label="Chat WhatsApp Raka Art Pekalongan">
+    <span>Chat WhatsApp</span>
+  </a>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lightbox-card">
+      <div class="lightbox-img-wrap">
+        <img id="lbImage" src="" alt="Pratinjau Hasil Cetak" />
+      </div>
+      <div class="lightbox-footer">
+        <h4 id="lbTitle">Pratinjau Produk</h4>
+        <div class="lightbox-btns">
+          <button type="button" class="btn-lb-close" onclick="closeLightbox()">Tutup</button>
+          <a id="lbOrderLink" class="btn-lb-order" href="https://wa.me/6288227638165" target="_blank" rel="noopener">Pesan via WA</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    (function () {
-      var catalog = {
-        stempel: {
-          name: 'Stempel Flash Otomatis',
-          unit: 'pcs',
-          minQty: 1,
-          variants: [
-            { label: 'Kategori 1: Mini & Gantungan Kunci — Rp 60.000', price: 60000 },
-            { label: 'Kategori 2: Standar Kantor & Toko — Rp 80.000', price: 80000 },
-            { label: 'Kategori 3: Ukuran Besar & Lunas — Rp 105.000', price: 105000 },
-            { label: 'Kategori 4: Ukuran Jumbo & Seri IT — Rp 165.000', price: 165000 }
-          ]
-        },
-        stiker_chromo: {
-          name: 'Stiker Chromo A3+',
-          unit: 'lembar A3+',
-          minQty: 1,
-          variants: [
-            { label: 'Cetak + Cutting (Tinggal Tempel) — Rp 16.000/lbr', price: 16000 },
-            { label: 'Cetak Saja — Rp 10.000/lbr', price: 10000 },
-            { label: 'Cutting Saja — Rp 6.000/lbr', price: 6000 }
-          ]
-        },
-        stiker_vinyl: {
-          name: 'Stiker Vinyl A3+ (Tahan Air)',
-          unit: 'lembar A3+',
-          minQty: 1,
-          variants: [
-            { label: 'Cetak + Cutting (Tinggal Tempel) — Rp 22.000/lbr', price: 22000 },
-            { label: 'Cetak Saja — Rp 16.000/lbr', price: 16000 },
-            { label: 'Cutting Saja — Rp 6.000/lbr', price: 6000 }
-          ]
-        },
-        nama_dada: {
-          name: 'Nama Dada Grafir Akrilik',
-          unit: 'pcs',
-          minQty: 1,
-          variants: [
-            { label: 'Pakai Peniti — Rp 25.000/pcs', price: 25000 },
-            { label: 'Pakai Magnet Kuat — Rp 35.000/pcs', price: 35000 }
-          ]
-        },
-        id_card: {
-          name: 'ID Card PVC',
-          unit: 'pcs',
-          minQty: 1,
-          variants: [
-            { label: 'ID Card PVC Saja (2 Sisi) — Rp 16.000/pcs', price: 16000 }
-          ]
-        },
-        hangtag: {
-          name: 'Hangtag Art Karton 310 gsm',
-          unit: 'pcs',
-          minQty: 100,
-          variants: [
-            { label: 'Art Karton 310 gsm + Lubang Tali — Rp 550/pcs', price: 550 }
-          ]
-        },
-        spanduk: {
-          name: 'Spanduk / Banner MMT',
-          unit: 'pcs',
-          minQty: 1,
-          isMeter: true,
-          variants: [
-            { label: 'Bahan Flexi 280 gsm + Mata Ayam — Rp 20.000/m²', price: 20000 },
-            { label: 'Bahan Flexi 340 gsm Tebal + Mata Ayam — Rp 28.000/m²', price: 28000 }
-          ]
-        }
-      };
+    // Format angka ke Rupiah
+    function formatRupiah(num) {
+      return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+    }
 
-      var productEl = document.getElementById('calcProduct');
-      var variantEl = document.getElementById('calcVariant');
-      var dimBoxEl = document.getElementById('dimensionFields');
-      var lengthEl = document.getElementById('calcLength');
-      var widthEl = document.getElementById('calcWidth');
-      var qtyEl = document.getElementById('calcQty');
-      var unitLabelEl = document.getElementById('qtyUnitLabel');
-      var minHintEl = document.getElementById('minQtyHint');
-      var notesEl = document.getElementById('calcNotes');
-      var totalEl = document.getElementById('calcTotalDisplay');
-      var breakdownEl = document.getElementById('calcBreakdownText');
+    // Kalkulator Harga Interaktif (v2: rentang harga, minimal order jujur, daftar banyak produk)
+    (function initCalculator() {
+      var WA = '6288227638165';
+      var productSelect = document.getElementById('calcProduct');
+      var qtyInput = document.getElementById('calcQty');
+      var qtyGroup = document.getElementById('qtyGroup');
+      var unitLabel = document.getElementById('unitLabel');
+      var mmtWidthGroup = document.getElementById('mmtWidthGroup');
+      var lengthInput = document.getElementById('calcLength');
+      var widthInput = document.getElementById('calcWidth');
+      var noteInput = document.getElementById('calcNote');
+      var totalEl = document.getElementById('calcTotal');
+      var breakdownEl = document.getElementById('calcBreakdown');
+      var sendBtn = document.getElementById('btnSendCalcWa');
+      var addBtn = document.getElementById('btnAddCalc');
+      var minEl = document.getElementById('calcMin');
+      var cartEl = document.getElementById('calcCart');
+      var cart = [];
+      var current = null;
 
-      function formatRp(num) {
-        return 'Rp ' + Math.round(num).toLocaleString('id-ID');
-      }
+      function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
+      function rentang(lo, hi) { return hi > lo ? formatRupiah(lo) + ' – ' + formatRupiah(hi) : formatRupiah(lo); }
 
-      function populateVariants() {
-        var item = catalog[productEl.value];
-        variantEl.innerHTML = '';
-        for (var i = 0; i < item.variants.length; i++) {
-          var opt = document.createElement('option');
-          opt.value = String(i);
-          opt.textContent = item.variants[i].label;
-          variantEl.appendChild(opt);
-        }
-        unitLabelEl.textContent = item.unit;
-        qtyEl.min = String(item.minQty);
-        if (parseInt(qtyEl.value, 10) < item.minQty || isNaN(parseInt(qtyEl.value, 10))) {
-          qtyEl.value = String(item.minQty);
-        }
-        minHintEl.textContent = item.minQty > 1 ? 'Minimal pemesanan: ' + item.minQty + ' ' + item.unit : '';
-
-        if (item.isMeter) {
-          dimBoxEl.classList.remove('hidden');
-          dimBoxEl.classList.add('grid');
+      function hitung() {
+        var opt = productSelect.options[productSelect.selectedIndex];
+        var code = opt.value;
+        var price = parseFloat(opt.getAttribute('data-price')) || 0;
+        var max = parseFloat(opt.getAttribute('data-max')) || price;
+        var unit = opt.getAttribute('data-unit') || 'pcs';
+        var minQty = parseInt(opt.getAttribute('data-min'), 10) || 1;
+        var name = opt.textContent.split('(')[0].trim();
+        var lo, hi, detail;
+        minEl.textContent = '';
+        if (code === 'mmt') {
+          qtyGroup.style.display = 'none';
+          mmtWidthGroup.style.display = 'flex';
+          var p = Math.max(0.5, parseFloat(lengthInput.value) || 1);
+          var l = Math.max(0.5, parseFloat(widthInput.value) || 1);
+          var area = Math.max(1, p * l);
+          lo = hi = area * price;
+          detail = p + 'm × ' + l + 'm (' + area.toFixed(2).replace('.', ',') + ' m²) × ' + formatRupiah(price);
         } else {
-          dimBoxEl.classList.add('hidden');
-          dimBoxEl.classList.remove('grid');
+          qtyGroup.style.display = 'flex';
+          mmtWidthGroup.style.display = 'none';
+          unitLabel.textContent = unit;
+          qtyInput.min = minQty;
+          var qty = parseInt(qtyInput.value, 10);
+          if (isNaN(qty) || qty < 1) qty = minQty;
+          if (qty < minQty) { minEl.textContent = 'Minimal order ' + minQty + ' ' + unit + '. Estimasi dihitung untuk ' + minQty + ' ' + unit + '.'; qty = minQty; }
+          lo = qty * price; hi = qty * max;
+          detail = qty + ' ' + unit + ' × ' + rentang(price, max);
         }
-        recalculate();
+        current = { name: name, detail: detail, lo: lo, hi: hi, note: noteInput.value.trim() };
+        totalEl.textContent = (hi > lo ? '' : '') + rentang(lo, hi);
+        breakdownEl.textContent = detail + ' (' + name + ')' + (hi > lo ? ' · harga pasti dikonfirmasi admin sesuai ukuran' : '');
+        tulisWa();
       }
 
-      function recalculate() {
-        var item = catalog[productEl.value];
-        var vIdx = parseInt(variantEl.value, 10) || 0;
-        var variant = item.variants[vIdx] || item.variants[0];
-        var qty = Math.max(item.minQty, parseInt(qtyEl.value, 10) || item.minQty);
-        var total = 0;
+      function pesanWa() {
+        var list = cart.length ? cart : (current ? [current] : []);
+        var lo = 0, hi = 0, baris = list.map(function (x, i) { lo += x.lo; hi += x.hi; return (i + 1) + '. ' + x.name + '\n   ' + x.detail + ' = ' + rentang(x.lo, x.hi) + (x.note ? '\n   Catatan: ' + x.note : ''); });
+        return 'Halo Raka Art Pekalongan, saya mau pesan:\n' + baris.join('\n') + '\n\nEstimasi total: ' + rentang(lo, hi) + (hi > lo ? '\n(Mohon konfirmasi harga pasti sesuai ukuran.)' : '');
+      }
+      function tulisWa() { sendBtn.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(pesanWa()); }
 
-        if (item.isMeter) {
-          var p = Math.max(0.5, parseFloat(lengthEl.value) || 1);
-          var l = Math.max(0.5, parseFloat(widthEl.value) || 1);
-          var area = p * l;
-          total = area * variant.price * qty;
-          breakdownEl.textContent = p + 'm × ' + l + 'm (' + area.toFixed(2) + ' m²) × ' + qty + ' pcs × ' + formatRp(variant.price);
-        } else {
-          total = qty * variant.price;
-          breakdownEl.textContent = qty + ' ' + item.unit + ' × ' + formatRp(variant.price);
-        }
-
-        totalEl.textContent = formatRp(total);
+      function gambarCart() {
+        if (!cart.length) { cartEl.innerHTML = '<p class="cart-empty">Pesan lebih dari satu produk? Tekan <strong>+ Tambah ke daftar</strong>, lalu kirim semuanya sekaligus ke WA.</p>'; return; }
+        var lo = 0, hi = 0;
+        cartEl.innerHTML = '<h4>Daftar pesanan (' + cart.length + ' produk)</h4>' + cart.map(function (x, i) { lo += x.lo; hi += x.hi; return '<div class="cart-row"><span>' + esc(x.name) + '<br><small>' + esc(x.detail) + '</small></span><span><strong>' + esc(rentang(x.lo, x.hi)) + '</strong> <button type="button" data-hapus="' + i + '" aria-label="Hapus ' + esc(x.name) + '">Hapus</button></span></div>'; }).join('') +
+          '<div class="cart-row"><strong>Estimasi total</strong><strong>' + esc(rentang(lo, hi)) + '</strong></div>';
       }
 
-      productEl.addEventListener('change', populateVariants);
-      variantEl.addEventListener('change', recalculate);
-      qtyEl.addEventListener('input', recalculate);
-      lengthEl.addEventListener('input', recalculate);
-      widthEl.addEventListener('input', recalculate);
-
-      var quickBtns = document.querySelectorAll('.quick-calc-btn');
-      for (var q = 0; q < quickBtns.length; q++) {
-        quickBtns[q].addEventListener('click', function () {
-          productEl.value = this.getAttribute('data-select-product');
-          populateVariants();
-          document.getElementById('kalkulator').scrollIntoView({ behavior: 'smooth' });
-        });
-      }
-
-      var stampBtns = document.querySelectorAll('.stamp-cat-btn');
-      for (var s = 0; s < stampBtns.length; s++) {
-        stampBtns[s].addEventListener('click', function () {
-          var idx = this.getAttribute('data-stamp-variant');
-          productEl.value = 'stempel';
-          populateVariants();
-          variantEl.value = idx;
-          recalculate();
-          document.getElementById('kalkulator').scrollIntoView({ behavior: 'smooth' });
-        });
-      }
-
-      document.getElementById('orderCalcWaBtn').addEventListener('click', function () {
-        var item = catalog[productEl.value];
-        var variant = item.variants[parseInt(variantEl.value, 10) || 0];
-        var qty = Math.max(item.minQty, parseInt(qtyEl.value, 10) || item.minQty);
-        var catatan = notesEl.value.trim() ? '\nCatatan: ' + notesEl.value.trim() : '';
-        var pesan =
-          'Halo Raka Art Pekalongan, saya ingin pesan cetak:\n' +
-          '• Produk: ' + item.name + '\n' +
-          '• Varian: ' + variant.label + '\n' +
-          '• Jumlah: ' + qty + ' ' + item.unit + '\n' +
-          '• Estimasi Total: ' + totalEl.textContent +
-          catatan;
-        window.open('https://wa.me/6288227638165?text=' + encodeURIComponent(pesan), '_blank');
+      productSelect.addEventListener('change', function () {
+        var opt = productSelect.options[productSelect.selectedIndex];
+        qtyInput.value = parseInt(opt.getAttribute('data-min'), 10) || 1;
+        hitung();
       });
+      [qtyInput, lengthInput, widthInput, noteInput].forEach(function (el) { el.addEventListener('input', hitung); });
+      qtyInput.addEventListener('blur', function () { var m = parseInt(qtyInput.min, 10) || 1; if ((parseInt(qtyInput.value, 10) || 0) < m) { qtyInput.value = m; hitung(); minEl.textContent = 'Disesuaikan ke minimal order ' + m + ' ' + unitLabel.textContent + '.'; } });
+      addBtn.addEventListener('click', function () { if (!current) return; cart.push(current); noteInput.value = ''; hitung(); gambarCart(); addBtn.textContent = '✓ Ditambahkan, pilih produk lain'; setTimeout(function () { addBtn.textContent = '+ Tambah ke daftar'; }, 1800); });
+      cartEl.addEventListener('click', function (e) { var b = e.target.closest('[data-hapus]'); if (!b) return; cart.splice(parseInt(b.getAttribute('data-hapus'), 10), 1); gambarCart(); tulisWa(); });
 
-      document.getElementById('copyHtmlBtn').addEventListener('click', function () {
-        var btn = this;
-        var fullCode = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        var ta = document.createElement('textarea');
-        ta.value = fullCode;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        btn.textContent = 'Tersalin!';
-        setTimeout(function () {
-          btn.textContent = 'Salin Kode';
-        }, 2000);
-      });
-
-      populateVariants();
+      hitung(); gambarCart();
     })();
+
+    // Filter Galeri
+    (function initGalleryFilter() {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.gal-card');
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          buttons.forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+          const filter = btn.getAttribute('data-filter');
+
+          cards.forEach(function (card) {
+            if (filter === 'all' || card.getAttribute('data-cat') === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+
+    // Lightbox Galeri
+    function openLightbox(imgSrc, title, productLabel) {
+      const modal = document.getElementById('lightboxModal');
+      const img = document.getElementById('lbImage');
+      const titleEl = document.getElementById('lbTitle');
+      const orderLink = document.getElementById('lbOrderLink');
+
+      img.onerror = function () {
+        handleImgFallback(img, productLabel);
+      };
+      img.src = imgSrc;
+      titleEl.textContent = title;
+      orderLink.href = 'https://wa.me/6288227638165?text=' + encodeURIComponent('Halo Raka Art Pekalongan, saya tertarik memesan produk: ' + title);
+      lastFocus = document.activeElement;
+      modal.classList.add('open');
+      var tutup = modal.querySelector('.btn-lb-close'); if (tutup) tutup.focus();
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('open');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    var lastFocus = null;
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.getElementById('lightboxModal').classList.contains('open')) closeLightbox();
+      var m = e.target.closest && e.target.closest('.gal-media');
+      if (m && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); m.click(); }
+    });
+    window.cekGaleri = function () {
+      var semua = document.querySelectorAll('.gal-card').length, kosong = document.querySelectorAll('.gal-card.nofoto').length;
+      var note = document.getElementById('galeriNote');
+      if (note) note.hidden = kosong === 0;
+      var desc = document.querySelector('#galeri .section-desc');
+      if (desc && kosong === semua) desc.textContent = 'Contoh produk yang kami kerjakan. Klik untuk melihat detail atau pesan model serupa lewat WhatsApp.';
+    };
+    window.cekGaleri();
+    document.getElementById('lightboxModal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeLightbox();
+      }
+    });
   </script>
 </body>
 </html>
